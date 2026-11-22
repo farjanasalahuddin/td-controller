@@ -231,7 +231,9 @@ export class TdSocket {
         clearTimeout(this.guestsTimer);
         this.guestsLoading.set(false);
         if (Array.isArray(data['guests'])) {
+          console.log('[TD →] guests from TD (raw):', data['guests']);
           this.guests.set(data['guests'].map(toGuest).filter((g): g is Guest => g !== null));
+          console.table(this.guests());
           this.guestsError.set(null);
         } else {
           this.guestsError.set('TD sent "guests" without a "guests" list.');
@@ -246,8 +248,11 @@ export class TdSocket {
           this.systemGuestName.set(typeof name === 'string' && name.trim() ? name.trim() : null);
           // New guest cycle: don't show the previous guest's photo.
           if (['idle', 'ready'].includes(this.systemStatus()!)) this.capturePreview.set(null);
-
-          if (this.systemStatus() === 'uploaded') this.showUploadQr(data['id']);
+          console.log("what is is the system status", this.systemStatus());
+          if (this.systemStatus() === 'uploaded') {
+            console.log("upload button received");
+            this.showUploadQr(data['id']);
+          }
         }
         break;
     }
@@ -259,6 +264,7 @@ export class TdSocket {
    * (e.g. if this tablet reloaded and lost it).
    */
   private showUploadQr(idFromTd: unknown) {
+    console.log("show upload QR");
     if (this.role !== 'home') return; // only the guest iPad shows the QR
 
     const id = typeof idFromTd === 'string' && idFromTd.trim() ? idFromTd.trim() : this.guestId();
