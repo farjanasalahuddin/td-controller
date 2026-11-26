@@ -116,7 +116,8 @@ h2 {
 
 .control.pressed {
   border-color: var(--text);
-  background: var(--accent);
+  background: var(--accent-gradient);
+  color: var(--accent-text);
 }
 
 .control-label {
@@ -262,8 +263,8 @@ h2 {
 
 /* tracking (and any unlisted status) */
 .system.active {
-  background: rgb(124 108 255 / 0.14);
-  border-color: rgb(124 108 255 / 0.5);
+  background: rgb(217 169 78 / 0.14);
+  border-color: rgb(217 169 78 / 0.5);
 }
 
 .system.active .system-dot {
@@ -272,8 +273,8 @@ h2 {
 
 /* uploading: purple, pulsing dot = work in progress */
 .system.busy {
-  background: rgb(124 108 255 / 0.14);
-  border-color: rgb(124 108 255 / 0.5);
+  background: rgb(217 169 78 / 0.14);
+  border-color: rgb(217 169 78 / 0.5);
 }
 
 .system.busy .system-dot {

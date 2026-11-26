@@ -7,9 +7,10 @@
   --border: #2e3340;
   --text: #f3f4f7;
   --text-muted: #9aa1b2;
-  --accent: #7c6cff;
-  --accent-strong: #6553ff;
-  --accent-text: #ffffff;
+  --accent: #d9a94e;          /* gold */
+  --accent-strong: #a86a32;   /* bronze */
+  --accent-text: #1c1408;     /* dark text reads better on gold */
+  --accent-gradient: linear-gradient(135deg, #f4d58a 0%, #d9a94e 45%, #a86a32 100%);
   --success: #3ccf8e;
   --warning: #f5b84b;
   --danger: #ff6b6b;
@@ -66,16 +67,16 @@ button {
   padding: 0 32px;
   border: none;
   border-radius: var(--radius);
-  background: var(--accent);
+  background: var(--accent-gradient);
   color: var(--accent-text);
   font-size: 1.25em;
   font-weight: 600;
   letter-spacing: 0.01em;
-  transition: transform 80ms ease, background 150ms ease, opacity 150ms ease;
+  transition: transform 80ms ease, background 150ms ease, opacity 150ms ease, filter 150ms ease;
 }
 
 .btn:hover {
-  background: var(--accent-strong);
+  filter: brightness(1.08);
 }
 
 .btn:active {
